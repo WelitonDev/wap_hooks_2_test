@@ -1,0 +1,31 @@
+name: Node CI WAP Hooks
+
+on: 
+  push:
+    branches: [ "main" ]
+  pull_request:
+
+jobs:
+  buid:
+    runs-on: ubuntu-latest
+
+    strategy:
+      matrix:
+        node-version: [18, 20]
+    
+    steps:
+    - uses: actions/checkout@v4
+
+    - name: Setup Node
+      uses: actions/setup-node@v4
+      with:
+        node-version: ${{ matrix.node-version }}
+      
+    - name: Install deps
+      run:  npm install
+
+    - name: Run tests
+      run:  npm test
+
+    - name: Start check
+      run:  node node server.js &
